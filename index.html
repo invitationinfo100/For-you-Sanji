@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>For Sanji</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Lora:ital,wght@0,400;0,600;1,400&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#FAF6F2; --rose:#D88C8A; --terra:#B85D67; --ink:#2C2626;
+  --wine:#6E2F3A; --blush:#F6E4E1; --paper:#FFFCF7;
+  --script:'Dancing Script',cursive;
+  --serif:'Playfair Display',Georgia,serif;
+  --body:'Lora',Georgia,serif;
+  --bn:'Hind Siliguri',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ivory);color:var(--ink);font-family:var(--body);line-height:1.7;overflow-x:hidden}
+body.locked{overflow:hidden;height:100vh}
+button{font-family:var(--body);cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:3px solid var(--terra);outline-offset:3px}
+h1,h2,h3{font-family:var(--serif);line-height:1.25;color:var(--wine)}
+h2{font-size:clamp(1.6rem,6vw,2.3rem);text-align:center;margin-bottom:8px}
+.lead{text-align:center;max-width:34rem;margin:0 auto 26px;font-size:.98rem}
+section{position:relative;padding:64px 20px;overflow:hidden}
+.wrap{max-width:900px;margin:0 auto;position:relative;z-index:1}
+.wash{background:radial-gradient(circle at 0 0,#F3D6D3 0,transparent 45%),radial-gradient(circle at 100% 100%,#F3D6D3 0,transparent 45%),var(--blush)}
+
+/* floral + plus motifs */
+.flower{position:absolute;width:130px;height:150px;opacity:.75;pointer-events:none}
+.flower.tl{top:-8px;left:-20px}
+.flower.tr{top:-8px;right:-20px;transform:scaleX(-1)}
+.flower.bl{bottom:-8px;left:-20px;transform:scaleY(-1)}
+.flower.br{bottom:-8px;right:-20px;transform:scale(-1)}
+.plus{position:absolute;color:var(--rose);opacity:.55;font:700 28px/1 var(--body);pointer-events:none}
+
+/* ECG */
+.ecg{display:block;width:100%;max-width:440px;margin:10px auto;overflow:visible}
+.ecg path,.ecg circle{fill:none;stroke:var(--terra);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.ecg .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.8s ease forwards}
+.ecg .beat{transform-origin:200px 45px;animation:beat 1.4s ease-in-out 2.8s infinite}
+.ecg .pulse{stroke:#fff;stroke-width:3;stroke-dasharray:.07 .93;opacity:0;animation:run 2.8s linear 2.8s infinite}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes run{from{stroke-dashoffset:1;opacity:.95}to{stroke-dashoffset:0;opacity:.95}}
+@keyframes beat{0%,40%,100%{transform:scale(1)}15%{transform:scale(1.05)}28%{transform:scale(1.01)}}
+
+/* entry screen */
+#entry{position:fixed;inset:0;z-index:50;overflow-y:auto;display:flex;padding:30px 20px;text-align:center;transition:opacity .9s,visibility .9s}
+#entry.gone{opacity:0;visibility:hidden}
+.entry-inner{margin:auto;max-width:640px;position:relative;z-index:1}
+.script{font-family:var(--script);font-size:clamp(3rem,15vw,5rem);color:var(--wine);line-height:1.1}
+.headline{font-size:clamp(1.5rem,6.4vw,2.5rem);margin:6px 0}
+.sub{font-size:.95rem;margin-top:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+.btn{border:1.5px solid var(--terra);border-radius:999px;padding:14px 28px;font-size:1rem;font-weight:600;background:var(--paper);text-decoration:none;display:inline-block;color:var(--wine)}
+.btn.solid{background:var(--terra);color:#fff;box-shadow:0 8px 22px rgba(184,93,103,.35)}
+#openBtn{margin-top:30px;animation:softpulse 2.2s infinite}
+@keyframes softpulse{0%{box-shadow:0 0 0 0 rgba(184,93,103,.5)}70%{box-shadow:0 0 0 18px rgba(184,93,103,0)}100%{box-shadow:0 0 0 0 rgba(184,93,103,0)}}
+
+#mute{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--rose);background:var(--paper);font-size:1.25rem;box-shadow:0 4px 14px rgba(44,38,38,.15)}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.reveal.show{opacity:1;transform:none}
+
+/* timeline */
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:24px max(20px,calc(50% - 450px)) 20px;margin:0 -20px;align-items:flex-start;-webkit-overflow-scrolling:touch}
+.memory{flex:0 0 min(72vw,250px);scroll-snap-align:center;text-align:center}
+.polaroid{width:100%;background:#fff;border:0;padding:10px 10px 4px;box-shadow:0 8px 24px rgba(44,38,38,.13);position:relative;transform:rotate(-2deg);transition:transform .35s}
+.memory:nth-child(even) .polaroid{transform:rotate(2deg)}
+.memory.open .polaroid{transform:rotate(0) translateY(-4px)}
+.polaroid::before{content:"";position:absolute;top:-10px;left:50%;width:70px;height:22px;margin-left:-35px;background:rgba(216,140,138,.45);transform:rotate(-4deg);z-index:2}
+.photo{display:block;position:relative;aspect-ratio:1/1;background:linear-gradient(160deg,#F8E9E2,#EBCBC4);overflow:hidden}
+.photo svg{position:absolute;inset:18%;width:64%;height:64%;fill:none;stroke:var(--wine);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.photo img[src=""]{display:none}
+.cap{display:block;font-family:var(--script);font-size:1.35rem;font-weight:700;padding:8px 0 4px;line-height:1.2;min-height:64px}
+.more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s}
+.more>div{overflow:hidden}
+.more p{font-size:.9rem;padding:14px 6px 0;font-style:italic}
+.memory.open .more{grid-template-rows:1fr}
+.dot{display:block;margin:18px auto 0;color:var(--terra);font-size:1.3rem;border-top:2px dashed var(--rose);line-height:0;padding-top:0;position:relative}
+.dot span{background:var(--ivory);padding:0 8px;position:relative;top:-1px}
+.hint{text-align:center;font-size:.82rem;opacity:.7}
+
+/* dream */
+.dream{display:grid;gap:30px;align-items:center}
+.dream h2{text-align:left}
+.dream p{margin-top:14px}
+.dream figure svg{width:100%;max-width:360px;display:block;margin:0 auto;fill:none;stroke:var(--wine);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:760px){.dream{grid-template-columns:1fr 1fr}}
+
+/* letter */
+.letter{max-width:640px;margin:0 auto;background-color:var(--paper);background-image:repeating-linear-gradient(0deg,rgba(184,93,103,.035) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,rgba(120,90,60,.025) 0 1px,transparent 1px 3px);padding:38px 26px;box-shadow:0 18px 45px rgba(44,38,38,.14),0 2px 6px rgba(44,38,38,.08);border-radius:4px;transform:rotate(-.4deg);font-family:var(--bn)}
+.letter h2{font-family:var(--bn);font-weight:600;font-size:clamp(1.7rem,6vw,2.2rem);margin-bottom:22px;color:var(--wine)}
+.letter p{line-height:1.95;margin-bottom:18px;font-size:1.05rem}
+.sign{text-align:right;font-family:var(--bn);font-weight:600;font-size:1.25rem;color:var(--wine);line-height:1.6!important;margin-top:24px}
+
+/* promise cards */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(min-width:760px){.cards{grid-template-columns:repeat(4,1fr)}}
+.flip{background:none;border:0;perspective:900px;display:flex}
+.inner{display:grid;width:100%;transform-style:preserve-3d;transition:transform .65s}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1.5px solid var(--rose);border-radius:16px;background:var(--paper);min-height:230px;padding:16px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
+.face svg{width:52px;height:52px;fill:none;stroke:var(--terra);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.face strong{font-family:var(--serif);color:var(--wine);line-height:1.3}
+.face small{opacity:.65}
+.back{transform:rotateY(180deg);background:var(--blush);font-size:.86rem;line-height:1.55}
+.flip.on .inner{transform:rotateY(180deg)}
+#count{text-align:center;margin-top:20px;font-style:italic}
+
+/* question */
+#question{text-align:center;min-height:90vh;display:flex;align-items:center;justify-content:center}
+.answers{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;align-items:center;margin-top:30px;min-height:150px}
+#yes{--grow:1;font-size:calc(1rem * var(--grow));padding:calc(14px * var(--grow)) calc(24px * var(--grow));max-width:100%;transition:font-size .4s,padding .4s}
+#yes.glow{animation:softpulse 1.5s infinite}
+#no{min-width:96px;touch-action:none;user-select:none;-webkit-user-select:none}
+#no.loose{position:fixed;z-index:40;margin:0;transition:left .25s ease-out,top .25s ease-out,opacity .2s}
+#no.away{opacity:0;pointer-events:none}
+#plea{min-height:3.4em;margin-top:18px;font-family:var(--script);font-size:1.6rem;color:var(--terra);line-height:1.2}
+#later{background:none;border:0;text-decoration:underline;font-size:.9rem;padding:10px;margin-top:6px;opacity:.75}
+#laterMsg{font-size:.95rem;max-width:28rem;margin:6px auto 0}
+
+/* modal + confetti */
+#modal{position:fixed;inset:0;z-index:70;background:rgba(44,38,38,.45);display:flex;padding:20px;overflow-y:auto;opacity:0;visibility:hidden;transition:.5s}
+#modal.open{opacity:1;visibility:visible}
+.box{margin:auto;background:var(--paper);border-radius:22px;max-width:460px;width:100%;padding:34px 24px;text-align:center;position:relative;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.box p{margin:12px 0 24px;font-size:1.05rem}
+#close{position:absolute;top:8px;right:12px;border:0;background:none;font-size:1.7rem;padding:4px 8px}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:80}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .ecg .draw{animation:none;stroke-dashoffset:0}
+  .ecg .beat,.ecg .pulse,#openBtn,#yes.glow{animation:none}
+  .reveal{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body class="locked">
+
+<!-- =============== SHARED ARTWORK =============== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="floral" viewBox="0 0 130 150">
+    <g fill="none" stroke="#B89270" stroke-width="1.4" stroke-linecap="round">
+      <path d="M10 10C45 45 50 90 40 145M38 55C65 55 85 40 100 15M45 90C65 92 85 82 98 68"/>
+      <path fill="#E9DCC8" d="M68 51q4-18 20-17q-3 16-20 17M46 117q18-12 27 0q-13 12-27 0M41 75q-22-2-23-20q20 1 23 20M72 87q14 0 19 14q-17 1-19-14"/>
+    </g>
+    <g fill="#E8AAA6" stroke="#B85D67" stroke-width="1.3">
+      <circle cx="36" cy="38" r="21"/>
+      <path fill="none" d="M36 38c5-2 7 4 2 7s-12-1-10-9s13-11 19-4s5 20-7 22s-23-8-20-20"/>
+      <circle cx="99" cy="67" r="10"/><path fill="none" d="M99 67c4-3 5 5-1 5s-8-8-1-10"/>
+    </g>
+  </symbol>
+</svg>
+
+<!-- =============== 1. ENTRY SCREEN =============== -->
+<div id="entry" class="wash">
+  <svg class="flower tl"><use href="#floral"/></svg><svg class="flower br"><use href="#floral"/></svg>
+  <span class="plus" style="left:8%;top:44%">+</span><span class="plus" style="right:9%;top:24%">+</span>
+  <div class="entry-inner">
+    <h1><span class="script">For Sanji</span><span class="sr"> — </span><br>
+      <span class="headline" style="display:block">My Heart, My Love,<br>My Future Dr.&nbsp;Sanjida</span></h1>
+    <svg class="ecg" viewBox="0 0 400 100" aria-hidden="true">
+      <g class="beat">
+        <path class="draw" pathLength="1" d="M4 55H70l9-12 9 12h12l8 16 12-60 12 76 9-32h19C172 49 164 35 176 28c10-6 20 0 24 10c4-10 14-16 24-10c14 9 2 30-24 44c-10-5-18-11-22-17M222 58c14 8 26-3 34-3h34c12 0 14 30 34 30s26-18 26-37"/>
+        <path class="draw" pathLength="1" d="M335 16h-7c-2 18 4 32 22 32s24-14 22-32h-7M350 48"/>
+        <circle class="draw" pathLength="1" cx="350" cy="57" r="9"/>
+      </g>
+      <path class="pulse" pathLength="1" d="M4 55H70l9-12 9 12h12l8 16 12-60 12 76 9-32h19"/>
+    </svg>
+    <p class="sub">A letter from Noman • 365 Days of Us &amp; Our Unbroken Dream</p>
+    <button id="openBtn" class="btn solid">Tap to open my heart ♥</button>
+  </div>
+</div>
+
+<button id="mute" aria-label="Turn music on" aria-pressed="false">🔇</button>
+
+<main id="main">
+
+<!-- =============== 2. TIMELINE =============== -->
+<section id="moments">
+  <span class="plus" style="right:6%;top:36px">+</span>
+  <div class="wrap reveal">
+    <h2>Our One Year:<br>365 Days of Moments</h2>
+    <p class="lead">Tap a picture to read what I hold on to.</p>
+    <div class="track">
+
+      <article class="memory">
+        <button class="polaroid" aria-expanded="false">
+          <span class="photo">
+            <svg viewBox="0 0 64 64"><path d="M32 54C16 44 8 34 8 24c0-14 18-17 24-5c6-12 24-9 24 5c0 10-8 20-24 30zM22 36l16-16M26 40l16-16M22 36l4 4M38 20l4 4M30 30l4 4"/></svg>
+            <!-- Replace with photo URL -->
+            <img src="" alt="I am sorry">
+          </span>
+          <span class="cap">I'm So Sorry, Sanji</span>
+        </button>
+        <div class="more"><div><p>I said another girl's name, and it hurt you. That is my fault, with no excuses. I'm sorry for making you doubt your place in my heart. It is yours.</p></div></div>
+        <span class="dot"><span>♥</span></span>
+      </article>
+
+      <article class="memory">
+        <button class="polaroid" aria-expanded="false">
+          <span class="photo">
+            <svg viewBox="0 0 64 64"><path d="M6 52h52M10 52V40c8-4 16-3 22 2c6-5 14-6 22-2v12M32 42v10M46 34V20L34 10M28 12l8-7 6 8-10 6z"/></svg>
+            <!-- Replace with photo URL -->
+            <img src="" alt="Late night study sessions">
+          </span>
+          <span class="cap">Late Night Study Sessions</span>
+        </button>
+        <div class="more"><div><p>Tired eyes, open books, one more chapter. Even the hardest topics felt possible because you were on the other side of them with me.</p></div></div>
+        <span class="dot"><span>♥</span></span>
+      </article>
+
+      <article class="memory">
+        <button class="polaroid" aria-expanded="false">
+          <span class="photo">
+            <svg viewBox="0 0 64 64"><circle cx="20" cy="18" r="8"/><circle cx="44" cy="18" r="8"/><path d="M8 56V42c0-14 20-16 24-4c4-12 24-10 24 4v14M32 38v18"/></svg>
+            <!-- Replace with photo URL -->
+            <img src="" alt="When we promised each other">
+          </span>
+          <span class="cap">When We Promised Each Other</span>
+        </button>
+        <div class="more"><div><p>We promised to chase this dream together and not let each other fall behind. I still mean every word of it.</p></div></div>
+        <span class="dot"><span>♥</span></span>
+      </article>
+
+      <!-- EXTRA CARD 1: change title, caption and photo -->
+      <article class="memory">
+        <button class="polaroid" aria-expanded="false">
+          <span class="photo">
+            <svg viewBox="0 0 64 64"><path d="M32 54C16 44 8 34 8 24c0-14 18-17 24-5c6-12 24-9 24 5c0 10-8 20-24 30z"/></svg>
+            <!-- Replace with photo URL -->
+            <img src="" alt="Your laugh">
+          </span>
+          <span class="cap">The Way You Laugh</span>
+        </button>
+        <div class="more"><div><p>Your real laugh, the one you can't hold back, is still my favourite sound. I want to be the reason for it again.</p></div></div>
+        <span class="dot"><span>♥</span></span>
+      </article>
+
+      <!-- EXTRA CARD 2: change title, caption and photo -->
+      <article class="memory">
+        <button class="polaroid" aria-expanded="false">
+          <span class="photo">
+            <svg viewBox="0 0 64 64"><path d="M32 6l7 17 19 2-14 12 4 19-16-10-16 10 4-19L6 25l19-2z"/></svg>
+            <!-- Replace with photo URL -->
+            <img src="" alt="Our next memory">
+          </span>
+          <span class="cap">The Next One</span>
+        </button>
+        <div class="more"><div><p>This frame is empty on purpose. I hope you'll let me fill it with you.</p></div></div>
+        <span class="dot"><span>♥</span></span>
+      </article>
+    </div>
+    <p class="hint">← swipe through our year →</p>
+  </div>
+</section>
+
+<!-- =============== 3. THE DREAM =============== -->
+<section class="wash">
+  <svg class="flower tr"><use href="#floral"/></svg>
+  <div class="wrap dream reveal">
+    <div>
+      <h2>The Dream We Share:<br>Together into Medicine</h2>
+      <p>Side by side: the same books, the same late nights, the same nervous wait for results.</p>
+      <p>When an exam feels impossible, I want to be the one who says "one more page, we've got this." When you doubt yourself, I want to remind you who you are.</p>
+      <p>And one day I want to stand next to you, both of us in white coats, and say: <em>we made it, Dr. Sanjida.</em></p>
+      <p>I don't want my careless mistake to cost us that.</p>
+    </div>
+    <figure>
+      <svg viewBox="0 0 360 290" role="img" aria-label="A stethoscope resting beside a notebook">
+        <g transform="rotate(5 250 160)">
+          <rect x="190" y="50" width="140" height="190" rx="8" fill="#FFFCF7"/>
+          <path d="M210 50v190M228 90h80M228 112h80M228 134h62M228 156h80M228 178h50"/>
+          <path stroke="#B85D67" d="M268 214c-14-9-18-22-8-24q6 0 8 7q2-7 8-7c10 2 6 15-8 24"/>
+        </g>
+        <path stroke="#B85D67" stroke-width="5" d="M50 40c-14 70 2 110 45 112s62-42 48-112M95 152c-4 70 25 110 72 98c28-8 34-34 30-56"/>
+        <path d="M50 40l14-8M143 40l-14-8"/>
+        <circle cx="194" cy="176" r="23" fill="#FFFCF7"/><circle cx="194" cy="176" r="11"/>
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<!-- =============== 4. APOLOGY LETTER =============== -->
+<section>
+  <span class="plus" style="left:5%;top:30px">+</span>
+  <article class="letter reveal">
+    <h2>প্রিয় সানজি ❤️</h2>
+    <p>আমি জানি তুমি আমার উপর অনেক অঅভিমান করেছ, এখানে সম্পূন দোষ আমার। আমি ভালো নাই তোমাকে ছাড়া আমি পারতেছি নাহ তোমাকে ছাড়া থাকতে, আমি মনে প্রাণে শুধু তোমাকে চাই, এই ছাপোষা প্রেমিক কে কি মাফ করে দেওয়া যায় নাহ? নিজেকে প্রুফ করার একটা সুযোগ কি দেওয়া যায় নাহ? আমি পারব নাহ ম্যাডাম তোমাকে ছাড়া থাকতে তুমিও পারবে নাহ অনেক কসটো হচ্ছে।</p>
+    <p>ফিরে আসো আমি তোমার সপ্ন পুরন করার জন্য একটা সুযোগ ভিক্ষা চাচ্ছি, পিলিজ ফেলে দিও নাহ, কথা দিচ্ছি লাইফে এরকম ভুল আর হবে নাহ, তোমার লাভ এর মযাদা রাখব</p>
+    <p class="sign">ইতি তোমার<br>নোমান</p>
+  </article>
+</section>
+
+<!-- =============== 5. PROMISES =============== -->
+<section class="wash">
+  <svg class="flower bl"><use href="#floral"/></svg>
+  <div class="wrap reveal">
+    <h2>Promises &amp; Better Days</h2>
+    <p class="lead">Tap each card to see what I'm committing to.</p>
+    <div class="cards">
+      <button class="flip" aria-pressed="false"><span class="inner">
+        <span class="face"><svg viewBox="0 0 48 48"><path d="M13 19a12 12 0 0 1 24 0c0 9-8 10-9 17c-1 9-13 9-13 1M19 20a6 6 0 0 1 12 0c0 4-5 4-5 9"/></svg><strong>Always Listening</strong><small>tap to reveal</small></span>
+        <span class="face back" aria-hidden="true">When you're upset, I'll put my phone down and let you finish before I say anything. No interrupting, no defending myself first.</span>
+      </span></button>
+      <button class="flip" aria-pressed="false"><span class="inner">
+        <span class="face"><svg viewBox="0 0 48 48"><path d="M24 40C11 32 6 25 6 18c0-10 13-13 18-4c5-9 18-6 18 4c0 7-5 14-18 22z"/></svg><strong>Never Careless Again</strong><small>tap to reveal</small></span>
+        <span class="face back" aria-hidden="true">I'll be present when we talk. If I get something wrong, I'll own it right away, the first time, without excuses.</span>
+      </span></button>
+      <button class="flip" aria-pressed="false"><span class="inner">
+        <span class="face"><svg viewBox="0 0 48 48"><path d="M24 5l16 6v12c0 10-7 17-16 20C15 40 8 33 8 23V11zM16 23l6 6 11-12"/></svg><strong>Protecting Us</strong><small>tap to reveal</small></span>
+        <span class="face back" aria-hidden="true">I'll be open about who I talk to, keep clear boundaries, and never give you a reason to feel like you're competing with anyone.</span>
+      </span></button>
+      <button class="flip" aria-pressed="false"><span class="inner">
+        <span class="face"><svg viewBox="0 0 48 48"><path d="M10 6c-2 16 2 24 11 24S34 22 32 6M21 30c0 16 19 16 19 1"/><circle cx="40" cy="26" r="5"/></svg><strong>Your Future Dr.&nbsp;Noman</strong><small>tap to reveal</small></span>
+        <span class="face back" aria-hidden="true">I'll keep our study time, work hard for my own seat, and cheer for yours. Fights won't get to cancel our dream.</span>
+      </span></button>
+    </div>
+    <p id="count" aria-live="polite">0 of 4 promises opened</p>
+  </div>
+</section>
+
+<!-- =============== 6. THE QUESTION =============== -->
+<section id="question">
+  <span class="plus" style="left:10%;top:18%">+</span><span class="plus" style="right:10%;bottom:18%">+</span>
+  <div class="wrap">
+    <h2>Will you let me fix this, Sanji?</h2>
+    <div class="answers">
+      <button id="yes" class="btn solid">Yes, let's talk</button>
+      <button id="no" class="btn">No</button>
+    </div>
+    <p id="plea" aria-live="polite"></p>
+    <button id="later">I need a little time</button>
+    <p id="laterMsg" hidden>That's completely okay. No pressure and no countdown. I'll be here when you're ready. — Noman</p>
+  </div>
+</section>
+</main>
+
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="thanks">
+  <div class="box">
+    <button id="close" aria-label="Close">×</button>
+    <div class="script" style="font-size:3.4rem">♥</div>
+    <h2 id="thanks">Thank you for giving us another chance, Dr.&nbsp;Sanjida.</h2>
+    <p>I promise to spend every day making it worth it.</p>
+    <a id="wa" class="btn solid" href="https://www.facebook.com/share/1Kf1u1kND3/" target="_blank" rel="noopener">Message Noman on Messenger</a>
+  </div>
+</div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script>
+/* ========= EDIT THESE ========= */
+const MESSENGER_URL = "https://www.facebook.com/share/1Kf1u1kND3/";
+const MUSIC_URL     = ""; // optional mp3 link; empty = built-in soft ambient pad
+/* ============================== */
+
+const $ = s => document.querySelector(s);
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* Messenger link */
+$("#wa").href = MESSENGER_URL;
+
+/* Entry */
+const main = $("#main");
+main.inert = true;
+$("#openBtn").onclick = () => {
+  $("#entry").classList.add("gone");
+  document.body.classList.remove("locked");
+  main.inert = false;
+  scrollTo(0, 0);
+};
+
+/* Music: off until the speaker icon is tapped */
+let playing = false, ctx, master, track;
+function buildPad(){
+  ctx = new (window.AudioContext || window.webkitAudioContext)();
+  master = ctx.createGain(); master.gain.value = 0;
+  const soft = ctx.createBiquadFilter(); soft.type = "lowpass"; soft.frequency.value = 900;
+  soft.connect(master); master.connect(ctx.destination);
+  const chords = [[261.6,329.6,392,493.9],[220,261.6,329.6,392],[174.6,220,261.6,329.6],[196,246.9,293.7,392]];
+  let i = 0;
+  const play = () => {
+    if (!playing) return;
+    const t = ctx.currentTime;
+    chords[i++ % 4].forEach(f => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "triangle"; o.frequency.value = f;
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(.05, t + 2);
+      g.gain.linearRampToValueAtTime(0, t + 6.5);
+      o.connect(g); g.connect(soft); o.start(t); o.stop(t + 6.6);
+    });
+  };
+  setInterval(play, 5000);
+  return play;
+}
+let playChord;
+$("#mute").onclick = () => {
+  playing = !playing;
+  const b = $("#mute");
+  b.textContent = playing ? "🔊" : "🔇";
+  b.setAttribute("aria-label", playing ? "Turn music off" : "Turn music on");
+  b.setAttribute("aria-pressed", playing);
+  if (MUSIC_URL){
+    if (!track){ track = new Audio(MUSIC_URL); track.loop = true; track.volume = .35; }
+    playing ? track.play().catch(()=>{}) : track.pause();
+    return;
+  }
+  const first = !ctx;
+  if (first) playChord = buildPad();
+  ctx.resume();
+  master.gain.setTargetAtTime(playing ? 1 : 0, ctx.currentTime, .3);
+  if (first) playChord();
+};
+
+/* Scroll reveal */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting){ e.target.classList.add("show"); io.unobserve(e.target); }
+}), {threshold:.08});
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+/* Polaroids */
+document.querySelectorAll(".polaroid").forEach(p => p.onclick = () => {
+  const open = p.parentElement.classList.toggle("open");
+  p.setAttribute("aria-expanded", open);
+});
+document.querySelectorAll(".photo img").forEach(img => img.onerror = () => img.style.display = "none");
+
+/* Promise cards */
+const seen = new Set();
+document.querySelectorAll(".flip").forEach((card, i) => card.onclick = () => {
+  const on = card.classList.toggle("on");
+  const [front, back] = card.querySelectorAll(".face");
+  card.setAttribute("aria-pressed", on);
+  front.setAttribute("aria-hidden", on);
+  back.setAttribute("aria-hidden", !on);
+  seen.add(i);
+  $("#count").textContent = seen.size === 4 ? "All 4 promises opened. I mean every one. ♥" : seen.size + " of 4 promises opened";
+});
+
+/* Runaway "No" */
+const yes = $("#yes"), no = $("#no"), plea = $("#plea");
+const pleas = [
+  "Please don't press that 🥺",
+  "Sanji, give Dr. Noman one chance!",
+  "My heart skipped a beat, try the other one!",
+  "Doctor's orders: press Yes 🩺",
+  "This button has exam stress. It ran away.",
+  "The ECG says Noman needs you 💓",
+  "Look how big “Yes” is getting…",
+  "Diagnosis: one very sorry boy."
+];
+let escapes = 0, lastEscape = 0;
+
+const overlaps = (x, y, w, h, r, pad) =>
+  x < r.right + pad && x + w > r.left - pad && y < r.bottom + pad && y + h > r.top - pad;
+
+function placeNo(px, py){
+  const vw = document.documentElement.clientWidth, vh = innerHeight;
+  const w = no.offsetWidth, h = no.offsetHeight, m = 16;
+  const avoid = [yes, $("#mute"), $("#later"), plea, $("#question h2")].map(el => el.getBoundingClientRect());
+  let x = m, y = m;
+  for (let i = 0; i < 80; i++){
+    const tx = m + Math.random() * (vw - w - 2*m);
+    const ty = m + Math.random() * (vh - h - 2*m);
+    if (avoid.some(r => overlaps(tx, ty, w, h, r, 14))) continue;
+    x = tx; y = ty;
+    if (px === undefined || Math.hypot(tx + w/2 - px, ty + h/2 - py) > 130) break;
+  }
+  no.style.left = x + "px";
+  no.style.top = y + "px";
+}
+
+function escapeNo(e){
+  if (e && e.cancelable) e.preventDefault();
+  const now = Date.now();
+  if (now - lastEscape < 280) return;
+  lastEscape = now;
+  const px = e && e.clientX !== undefined ? e.clientX : e && e.touches ? e.touches[0].clientX : undefined;
+  const py = e && e.clientY !== undefined ? e.clientY : e && e.touches ? e.touches[0].clientY : undefined;
+
+  if (!no.classList.contains("loose")){
+    const r = no.getBoundingClientRect();
+    no.style.left = r.left + "px"; no.style.top = r.top + "px";
+    no.classList.add("loose");
+    document.body.appendChild(no);   // so "fixed" means the real viewport
+    no.offsetWidth;
+  }
+  plea.textContent = pleas[escapes % pleas.length];
+  escapes++;
+  yes.style.setProperty("--grow", Math.min(1 + escapes * .16, 2.1));
+  yes.classList.add("glow");
+  // wait for "Yes" to finish growing before choosing a safe spot
+  placeNo(px, py);
+  setTimeout(() => {
+    const a = no.getBoundingClientRect(), b = yes.getBoundingClientRect();
+    if (overlaps(a.left, a.top, a.width, a.height, b, 8)) placeNo(px, py);
+  }, 450);
+}
+no.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") escapeNo(e); });
+no.addEventListener("pointerdown", escapeNo);
+no.addEventListener("touchstart", escapeNo, {passive:false});
+no.addEventListener("click", escapeNo);
+
+/* hide the loose button when the question is off screen */
+new IntersectionObserver(es => no.classList.toggle("away", !es[0].isIntersecting), {threshold:.35})
+  .observe($("#question"));
+addEventListener("resize", () => {
+  if (!no.classList.contains("loose")) return;
+  const r = no.getBoundingClientRect();
+  if (r.right > document.documentElement.clientWidth || r.bottom > innerHeight) placeNo();
+});
+
+$("#later").onclick = () => { $("#laterMsg").hidden = false; };
+
+/* Yes → celebrate */
+const modal = $("#modal");
+modal.inert = true;
+yes.onclick = () => {
+  if (Date.now() - lastEscape < 450) return;   // ignore accidental taps as it grows
+  no.classList.add("away"); no.style.display = "none";
+  plea.textContent = "You just made my heart beat again ♥";
+  yes.classList.remove("glow");
+  modal.inert = false;
+  modal.classList.add("open");
+  setTimeout(() => $("#wa").focus(), 550);
+  celebrate();
+};
+const closeModal = () => { modal.classList.remove("open"); modal.inert = true; yes.focus({preventScroll:true}); };
+$("#close").onclick = closeModal;
+addEventListener("keydown", e => { if (e.key === "Escape" && modal.classList.contains("open")) closeModal(); });
+
+/* Confetti + floating hearts */
+const cv = $("#fx"), g = cv.getContext("2d");
+let bits = [], running = false;
+function celebrate(){
+  if (calm) return;
+  const dpr = Math.min(devicePixelRatio || 1, 2), W = innerWidth, H = innerHeight;
+  cv.width = W*dpr; cv.height = H*dpr; g.setTransform(dpr,0,0,dpr,0,0);
+  const colors = ["#D88C8A","#B85D67","#F3C9C5","#E6C9A0","#FFFFFF"];
+  const pick = () => colors[Math.random()*colors.length|0];
+  for (let i = 0; i < 150; i++) bits.push({x:W/2, y:H*.45, vx:(Math.random()-.5)*14, vy:-Math.random()*13-2, s:5+Math.random()*6, c:pick(), a:Math.random()*6, life:220, heart:false});
+  for (let i = 0; i < 35; i++) bits.push({x:Math.random()*W, y:H+Math.random()*H*.7, vx:0, vy:-1.5-Math.random()*2, s:14+Math.random()*18, c:pick(), a:Math.random()*6, life:520, heart:true});
+  if (!running){ running = true; requestAnimationFrame(tick); }
+}
+function tick(){
+  g.clearRect(0,0,innerWidth,innerHeight);
+  bits = bits.filter(b => b.life-- > 0 && b.y > -40 && (b.heart || b.y < innerHeight+40));
+  bits.forEach(b => {
+    b.a += .05;
+    if (b.heart){ b.x += Math.sin(b.a)*.8; }
+    else { b.vy += .22; b.vx *= .985; b.vy = Math.min(b.vy, 3.2); b.x += b.vx; }
+    b.y += b.vy;
+    g.fillStyle = b.c;
+    if (b.heart){ g.font = b.s+"px serif"; g.fillText("♥", b.x, b.y); }
+    else { g.save(); g.translate(b.x,b.y); g.rotate(b.a); g.fillRect(-b.s/2,-b.s/4,b.s,b.s/2); g.restore(); }
+  });
+  if (bits.length) requestAnimationFrame(tick);
+  else { running = false; g.clearRect(0,0,innerWidth,innerHeight); }
+}
+</script>
+</body>
+</html>
